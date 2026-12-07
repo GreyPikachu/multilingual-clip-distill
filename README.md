@@ -9,12 +9,14 @@
 <p>
   <img src="https://img.shields.io/badge/PyTorch-2.x-EE4C2C?style=flat-square&logo=pytorch&logoColor=white" alt="PyTorch" />
   <img src="https://img.shields.io/badge/ONNX_Runtime-INT8-005CED?style=flat-square&logo=onnx&logoColor=white" alt="ONNX INT8" />
+  <a href="https://huggingface.co/GrayPikachu/multilingual-clip-distill"><img src="https://img.shields.io/badge/Hugging_Face-Weights-FFD21E?style=flat-square&logo=huggingface&logoColor=black" alt="Hugging Face" /></a>
   <img src="https://img.shields.io/badge/XTD--10-9_Languages-10B981?style=flat-square" alt="XTD-10 9 Languages" />
   <img src="https://img.shields.io/badge/Xiaomi_Redmi_Note_10S-2--8_ms-F59E0B?style=flat-square&logo=android&logoColor=white" alt="Android Latency" />
   <img src="https://img.shields.io/badge/Zero_Cloud-Offline-1E293B?style=flat-square" alt="Offline" />
 </p>
 
 <p>
+  <a href="https://huggingface.co/GrayPikachu/multilingual-clip-distill">Веса моделей (Hugging Face)</a> ·
   <a href="reports/academic_final_report.pdf">Отчёт (PDF, 19 стр.)</a> ·
   <a href="reports/recall_interactive_dashboard.html">Интерактивный дашборд</a> ·
   <a href="#архитектура-обучения-visual-trikd-v2">Архитектура</a> ·
@@ -37,6 +39,7 @@
 
 | Материал | Назначение | Ссылка |
 | :--- | :--- | :--- |
+| **Веса моделей (Hugging Face)** | Готовые веса `ONNX INT8`, `ONNX FP32`, `PyTorch .pt` и токенизаторы для 3 моделей | [GrayPikachu/multilingual-clip-distill](https://huggingface.co/GrayPikachu/multilingual-clip-distill) |
 | **Финальный академический отчёт** | Подробный разбор ошибок v1, вывода Modality Gap, абляций и выводов (19 стр.) | [academic_final_report.pdf](reports/academic_final_report.pdf) · [Markdown](reports/academic_final_report.md) |
 | **Интерактивный дашборд** | Офлайн HTML-отчёт с переключением FP32/INT8 и кривыми обучения | [recall_interactive_dashboard.html](reports/recall_interactive_dashboard.html) |
 | **Исходный код пайплайна** | Модели `RecallStudent`, лосс `UnifiedTriKDLoss`, обучение, eval XTD-10, ONNX | [src/](src/) |
