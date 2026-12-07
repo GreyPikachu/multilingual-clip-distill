@@ -71,7 +71,7 @@ flowchart LR
 Итоговая целевая функция объединяет четыре силы с весами `w_ICL = 1.0`, `w_CRD = 1.0`, `w_FD = 0.25` и `w_TTC = 0.5`:
 
 $$
-\mathcal{L}_{\text{TriKD}} = w_{\text{ICL}}\,\mathcal{L}_{\text{ICL}} + w_{\text{CRD}}\,\mathcal{L}_{\text{CRD}} + w_{\text{FD}}\,\mathcal{L}_{\text{FD}} + w_{\text{TTC}}\,\mathcal{L}_{\text{TTC}}
+\mathcal{L}_{\text{TriKD}} = w_{\text{ICL}} \cdot \mathcal{L}_{\text{ICL}} + w_{\text{CRD}} \cdot \mathcal{L}_{\text{CRD}} + w_{\text{FD}} \cdot \mathcal{L}_{\text{FD}} + w_{\text{TTC}} \cdot \mathcal{L}_{\text{TTC}}
 $$
 
 ---
