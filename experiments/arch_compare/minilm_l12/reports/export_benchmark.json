@@ -1,0 +1,14 @@
+{
+  "backbone_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+  "parity_max_diff": 2.086162567138672e-07,
+  "fp32_size_mb": 449.84,
+  "int8_size_mb": 113.04,
+  "compression_ratio": 3.98,
+  "fp32_median_ms": 3.16,
+  "int8_median_ms": 1.93,
+  "fp32_val_cos": 0.7437,
+  "int8_val_cos": 0.742,
+  "int8_cos_delta": 0.001712,
+  "fp32_recall_at_1": 73.6,
+  "int8_recall_at_1": 74.2
+}

@@ -1,0 +1,9 @@
+{
+  "cosine": {
+    "recall@1": 0.04,
+    "recall@5": 0.18,
+    "recall@10": 0.37,
+    "mrr": 0.0027,
+    "latency_ms": 0.05
+  }
+}

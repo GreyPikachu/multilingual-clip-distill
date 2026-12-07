@@ -1,0 +1,14 @@
+{
+  "backbone_name": "FacebookAI/xlm-roberta-base",
+  "parity_max_diff": 2.682209014892578e-07,
+  "fp32_size_mb": 1062.43,
+  "int8_size_mb": 266.37,
+  "compression_ratio": 3.99,
+  "fp32_median_ms": 7.75,
+  "int8_median_ms": 3.63,
+  "fp32_val_cos": 0.7299,
+  "int8_val_cos": 0.7282,
+  "int8_cos_delta": 0.001666,
+  "fp32_recall_at_1": 76.4,
+  "int8_recall_at_1": 72.4
+}

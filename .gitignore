@@ -1,0 +1,17 @@
+# Heavy model weights and checkpoints
+*.pt
+*.bin
+*.onnx
+*.onnx_data
+*.safetensors
+*.tflite
+*.npy
+data/raw/
+
+# Python cache & venv
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.venv/
+venv/
+.DS_Store

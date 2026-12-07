@@ -1,0 +1,178 @@
+{
+  "model_name": "FacebookAI/xlm-roberta-base",
+  "checkpoint_tag": "student_epoch_4.pt[mlp]",
+  "total_params": 278438912,
+  "trainable_params": 278438912,
+  "xtd10_by_lang": {
+    "en": {
+      "language": "en",
+      "num_queries": 1000,
+      "num_images": 1000,
+      "recall_at_1": 6.1,
+      "recall_at_5": 19.1,
+      "recall_at_10": 30.1,
+      "mrr": 0.139777,
+      "mean_diag_cos": 0.215045,
+      "mean_offdiag_query_cos": 0.617244,
+      "mean_cos_with_teacher_en": 0.606676
+    },
+    "ru": {
+      "language": "ru",
+      "num_queries": 1000,
+      "num_images": 1000,
+      "recall_at_1": 5.8,
+      "recall_at_5": 17.7,
+      "recall_at_10": 25.9,
+      "mrr": 0.123101,
+      "mean_diag_cos": 0.21101,
+      "mean_offdiag_query_cos": 0.585728,
+      "mean_cos_with_teacher_en": 0.588738
+    },
+    "ru_yo_norm": {
+      "language": "ru_yo_norm",
+      "num_queries": 1000,
+      "num_images": 1000,
+      "recall_at_1": 5.8,
+      "recall_at_5": 17.7,
+      "recall_at_10": 25.9,
+      "mrr": 0.123101,
+      "mean_diag_cos": 0.21101,
+      "mean_offdiag_query_cos": 0.585728,
+      "mean_cos_with_teacher_en": 0.588738
+    },
+    "es": {
+      "language": "es",
+      "num_queries": 1000,
+      "num_images": 1000,
+      "recall_at_1": 4.5,
+      "recall_at_5": 16.2,
+      "recall_at_10": 25.0,
+      "mrr": 0.116647,
+      "mean_diag_cos": 0.210252,
+      "mean_offdiag_query_cos": 0.614416,
+      "mean_cos_with_teacher_en": 0.589769
+    },
+    "it": {
+      "language": "it",
+      "num_queries": 1000,
+      "num_images": 1000,
+      "recall_at_1": 5.2,
+      "recall_at_5": 16.5,
+      "recall_at_10": 25.0,
+      "mrr": 0.119143,
+      "mean_diag_cos": 0.208963,
+      "mean_offdiag_query_cos": 0.620242,
+      "mean_cos_with_teacher_en": 0.583768
+    },
+    "pl": {
+      "language": "pl",
+      "num_queries": 1000,
+      "num_images": 1000,
+      "recall_at_1": 5.8,
+      "recall_at_5": 15.3,
+      "recall_at_10": 23.1,
+      "mrr": 0.11962,
+      "mean_diag_cos": 0.2114,
+      "mean_offdiag_query_cos": 0.616163,
+      "mean_cos_with_teacher_en": 0.587949
+    },
+    "tr": {
+      "language": "tr",
+      "num_queries": 1000,
+      "num_images": 1000,
+      "recall_at_1": 4.0,
+      "recall_at_5": 12.5,
+      "recall_at_10": 19.5,
+      "mrr": 0.095053,
+      "mean_diag_cos": 0.206107,
+      "mean_offdiag_query_cos": 0.638894,
+      "mean_cos_with_teacher_en": 0.576615
+    },
+    "ko": {
+      "language": "ko",
+      "num_queries": 1000,
+      "num_images": 1000,
+      "recall_at_1": 4.4,
+      "recall_at_5": 13.0,
+      "recall_at_10": 21.0,
+      "mrr": 0.099431,
+      "mean_diag_cos": 0.204207,
+      "mean_offdiag_query_cos": 0.625672,
+      "mean_cos_with_teacher_en": 0.575718
+    },
+    "zh": {
+      "language": "zh",
+      "num_queries": 1000,
+      "num_images": 1000,
+      "recall_at_1": 5.9,
+      "recall_at_5": 16.4,
+      "recall_at_10": 24.8,
+      "mrr": 0.125248,
+      "mean_diag_cos": 0.210566,
+      "mean_offdiag_query_cos": 0.619631,
+      "mean_cos_with_teacher_en": 0.592671
+    }
+  },
+  "gallery_by_lang": {
+    "en": {
+      "language": "en",
+      "num_queries": 20,
+      "num_images": 20,
+      "recall_at_1": 65.0,
+      "recall_at_5": 90.0,
+      "recall_at_10": 100.0,
+      "mrr": 0.75375,
+      "mean_diag_cos": 0.214606,
+      "mean_offdiag_query_cos": 0.486745,
+      "mean_cos_with_teacher_en": 0.685206
+    },
+    "ru": {
+      "language": "ru",
+      "num_queries": 20,
+      "num_images": 20,
+      "recall_at_1": 75.0,
+      "recall_at_5": 100.0,
+      "recall_at_10": 100.0,
+      "mrr": 0.815,
+      "mean_diag_cos": 0.21644,
+      "mean_offdiag_query_cos": 0.512671,
+      "mean_cos_with_teacher_en": 0.676554
+    },
+    "ru_yo_norm": {
+      "language": "ru_yo_norm",
+      "num_queries": 20,
+      "num_images": 20,
+      "recall_at_1": 75.0,
+      "recall_at_5": 100.0,
+      "recall_at_10": 100.0,
+      "mrr": 0.815,
+      "mean_diag_cos": 0.21644,
+      "mean_offdiag_query_cos": 0.512671,
+      "mean_cos_with_teacher_en": 0.676554
+    },
+    "mix": {
+      "language": "mix",
+      "num_queries": 20,
+      "num_images": 20,
+      "recall_at_1": 65.0,
+      "recall_at_5": 95.0,
+      "recall_at_10": 100.0,
+      "mrr": 0.768333,
+      "mean_diag_cos": 0.212675,
+      "mean_offdiag_query_cos": 0.49205,
+      "mean_cos_with_teacher_en": 0.683735
+    },
+    "be": {
+      "language": "be",
+      "num_queries": 20,
+      "num_images": 20,
+      "recall_at_1": 40.0,
+      "recall_at_5": 80.0,
+      "recall_at_10": 100.0,
+      "mrr": 0.585833,
+      "mean_diag_cos": 0.190771,
+      "mean_offdiag_query_cos": 0.531791,
+      "mean_cos_with_teacher_en": 0.639145
+    }
+  }
+}

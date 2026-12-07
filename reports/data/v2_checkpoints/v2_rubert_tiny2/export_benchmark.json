@@ -1,0 +1,14 @@
+{
+  "backbone_name": "cointegrated/rubert-tiny2",
+  "parity_max_diff": 2.384185791015625e-07,
+  "fp32_size_mb": 111.72,
+  "int8_size_mb": 28.1,
+  "compression_ratio": 3.98,
+  "fp32_median_ms": 0.39,
+  "int8_median_ms": 0.36,
+  "fp32_val_cos": 0.8182,
+  "int8_val_cos": 0.8176,
+  "int8_cos_delta": 0.000618,
+  "fp32_recall_at_1": 81.28,
+  "int8_recall_at_1": 81.12
+}

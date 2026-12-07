@@ -1,0 +1,308 @@
+{
+  "experiment_matrix": "4-loss-regimes-controlled-ablation",
+  "backbone_name": "cointegrated/rubert-tiny2",
+  "epochs": 4,
+  "batch_size": 64,
+  "seed": 42,
+  "runs": {
+    "mse": {
+      "loss_type": "mse",
+      "experiment_name": "ablation_mse",
+      "backbone_name": "cointegrated/rubert-tiny2",
+      "epochs": 4,
+      "batch_size": 64,
+      "seed": 42,
+      "alpha": null,
+      "lambda_nce": null,
+      "temperature": null,
+      "val_loss": 0.0002394341516117446,
+      "val_cos": 0.9387049129192646,
+      "val_mse": 0.0002394341516117446,
+      "best_val_cos": 0.9387049129192646,
+      "anisotropy_offdiag_cos": 0.9994809627532959,
+      "anisotropy": {
+        "teacher_en_offdiag_cos": 0.6739746332168579,
+        "student_ru_offdiag_cos": 0.9994809627532959,
+        "student_mix_offdiag_cos": 0.9995057582855225
+      },
+      "stress_mean_margin": -0.06679943948984146,
+      "stress_test": {
+        "mean_pos_cos": 0.7415292263031006,
+        "mean_neg_cos": 0.8083286285400391,
+        "mean_margin": -0.06679943948984146,
+        "directional_pass_pct": 10.0,
+        "strict_pass_pct": 0.0
+      },
+      "visual_ru_top1": 5.0,
+      "visual_ru_top3": 15.0,
+      "visual_ru_top5": 25.0,
+      "visual_ru_mrr": 0.17925937216378393,
+      "spearman_with_teacher_en": 0.42097744360902245,
+      "recall_at_1": 0.02,
+      "recall_at_5": 0.11,
+      "recall_at_10": 0.27,
+      "full_val_mrr": 0.0021,
+      "training_time_sec": 179.7130365371704,
+      "epoch_progression": [
+        {
+          "epoch": 1,
+          "val_loss": 0.00026181679307960736,
+          "val_cos_sim": 0.932974954140492,
+          "anisotropy_ru": 0.9990910291671753,
+          "stress_margin": -0.06676492094993591,
+          "visual_top1_ru": 5.0
+        },
+        {
+          "epoch": 2,
+          "val_loss": 0.00024376592176476828,
+          "val_cos_sim": 0.9375959800084432,
+          "anisotropy_ru": 0.9996568560600281,
+          "stress_margin": -0.06679989397525787,
+          "visual_top1_ru": 5.0
+        },
+        {
+          "epoch": 3,
+          "val_loss": 0.00024106885064154482,
+          "val_cos_sim": 0.9382864255660619,
+          "anisotropy_ru": 0.9995535016059875,
+          "stress_margin": -0.06683039665222168,
+          "visual_top1_ru": 5.0
+        },
+        {
+          "epoch": 4,
+          "val_loss": 0.0002394341516117446,
+          "val_cos_sim": 0.9387049129192646,
+          "anisotropy_ru": 0.9994809627532959,
+          "stress_margin": -0.06679943948984146,
+          "visual_top1_ru": 5.0
+        }
+      ]
+    },
+    "cosine": {
+      "loss_type": "cosine",
+      "experiment_name": "ablation_cosine",
+      "backbone_name": "cointegrated/rubert-tiny2",
+      "epochs": 4,
+      "batch_size": 64,
+      "seed": 42,
+      "alpha": null,
+      "lambda_nce": null,
+      "temperature": null,
+      "val_loss": 0.060186671481682705,
+      "val_cos": 0.9398133259797707,
+      "val_mse": 0.00023510439505872245,
+      "best_val_cos": 0.9398133259797707,
+      "anisotropy_offdiag_cos": 0.9992635846138,
+      "anisotropy": {
+        "teacher_en_offdiag_cos": 0.6739746332168579,
+        "student_ru_offdiag_cos": 0.9992635846138,
+        "student_mix_offdiag_cos": 0.9993101358413696
+      },
+      "stress_mean_margin": -0.06666631996631622,
+      "stress_test": {
+        "mean_pos_cos": 0.7416051626205444,
+        "mean_neg_cos": 0.8082715272903442,
+        "mean_margin": -0.06666631996631622,
+        "directional_pass_pct": 10.0,
+        "strict_pass_pct": 0.0
+      },
+      "visual_ru_top1": 5.0,
+      "visual_ru_top3": 15.0,
+      "visual_ru_top5": 25.0,
+      "visual_ru_mrr": 0.18017512307953484,
+      "spearman_with_teacher_en": 0.42022556390977445,
+      "recall_at_1": 0.04,
+      "recall_at_5": 0.18,
+      "recall_at_10": 0.37,
+      "full_val_mrr": 0.0027,
+      "training_time_sec": 157.00636267662048,
+      "epoch_progression": [
+        {
+          "epoch": 1,
+          "val_loss": 0.06402202249566714,
+          "val_cos_sim": 0.9359779765177996,
+          "anisotropy_ru": 0.9991195797920227,
+          "stress_margin": -0.06698280572891235,
+          "visual_top1_ru": 5.0
+        },
+        {
+          "epoch": 2,
+          "val_loss": 0.06202824282340515,
+          "val_cos_sim": 0.9379717556757805,
+          "anisotropy_ru": 0.9995900988578796,
+          "stress_margin": -0.06665456295013428,
+          "visual_top1_ru": 5.0
+        },
+        {
+          "epoch": 3,
+          "val_loss": 0.060712457318336535,
+          "val_cos_sim": 0.939287541939662,
+          "anisotropy_ru": 0.9993623495101929,
+          "stress_margin": -0.0667085349559784,
+          "visual_top1_ru": 5.0
+        },
+        {
+          "epoch": 4,
+          "val_loss": 0.060186671481682705,
+          "val_cos_sim": 0.9398133259797707,
+          "anisotropy_ru": 0.9992635846138,
+          "stress_margin": -0.06666631996631622,
+          "visual_top1_ru": 5.0
+        }
+      ]
+    },
+    "align": {
+      "loss_type": "align",
+      "experiment_name": "ablation_align",
+      "backbone_name": "cointegrated/rubert-tiny2",
+      "epochs": 4,
+      "batch_size": 64,
+      "seed": 42,
+      "alpha": 0.7,
+      "lambda_nce": null,
+      "temperature": null,
+      "val_loss": 0.042703616592364435,
+      "val_cos": 0.9390967914752472,
+      "val_mse": 0.00023790337146821025,
+      "best_val_cos": 0.9390967914752472,
+      "anisotropy_offdiag_cos": 0.9993951916694641,
+      "anisotropy": {
+        "teacher_en_offdiag_cos": 0.6739746332168579,
+        "student_ru_offdiag_cos": 0.9993951916694641,
+        "student_mix_offdiag_cos": 0.9994305372238159
+      },
+      "stress_mean_margin": -0.06682232022285461,
+      "stress_test": {
+        "mean_pos_cos": 0.7413884401321411,
+        "mean_neg_cos": 0.8082107305526733,
+        "mean_margin": -0.06682232022285461,
+        "directional_pass_pct": 10.0,
+        "strict_pass_pct": 0.0
+      },
+      "visual_ru_top1": 5.0,
+      "visual_ru_top3": 15.0,
+      "visual_ru_top5": 25.0,
+      "visual_ru_mrr": 0.18044984835426012,
+      "spearman_with_teacher_en": 0.4194736842105263,
+      "recall_at_1": 0.03,
+      "recall_at_5": 0.13,
+      "recall_at_10": 0.29,
+      "full_val_mrr": 0.0023,
+      "training_time_sec": 167.23349976539612,
+      "epoch_progression": [
+        {
+          "epoch": 1,
+          "val_loss": 0.046310432960589724,
+          "val_cos_sim": 0.9339528073041867,
+          "anisotropy_ru": 0.9990526437759399,
+          "stress_margin": -0.06680344045162201,
+          "visual_top1_ru": 5.0
+        },
+        {
+          "epoch": 2,
+          "val_loss": 0.04369529106372442,
+          "val_cos_sim": 0.9376824804941813,
+          "anisotropy_ru": 0.9996336102485657,
+          "stress_margin": -0.0667969137430191,
+          "visual_top1_ru": 5.0
+        },
+        {
+          "epoch": 3,
+          "val_loss": 0.0430451370989665,
+          "val_cos_sim": 0.9386097203401419,
+          "anisotropy_ru": 0.9994705319404602,
+          "stress_margin": -0.06682197749614716,
+          "visual_top1_ru": 5.0
+        },
+        {
+          "epoch": 4,
+          "val_loss": 0.042703616592364435,
+          "val_cos_sim": 0.9390967914752472,
+          "anisotropy_ru": 0.9993951916694641,
+          "stress_margin": -0.06682232022285461,
+          "visual_top1_ru": 5.0
+        }
+      ]
+    },
+    "align_infonce": {
+      "loss_type": "align_infonce",
+      "experiment_name": "ablation_align_infonce",
+      "backbone_name": "cointegrated/rubert-tiny2",
+      "epochs": 4,
+      "batch_size": 64,
+      "seed": 42,
+      "alpha": 0.5,
+      "lambda_nce": 0.2,
+      "temperature": 0.07,
+      "val_loss": 0.5920806792882772,
+      "val_cos": 0.7669287389853062,
+      "val_mse": 0.0009104347528101734,
+      "best_val_cos": 0.8157783928895608,
+      "anisotropy_offdiag_cos": 0.6979466676712036,
+      "anisotropy": {
+        "teacher_en_offdiag_cos": 0.6739746332168579,
+        "student_ru_offdiag_cos": 0.6979466676712036,
+        "student_mix_offdiag_cos": 0.6999897360801697
+      },
+      "stress_mean_margin": 0.04238665848970413,
+      "stress_test": {
+        "mean_pos_cos": 0.6611998677253723,
+        "mean_neg_cos": 0.618813157081604,
+        "mean_margin": 0.04238665848970413,
+        "directional_pass_pct": 70.0,
+        "strict_pass_pct": 10.0
+      },
+      "visual_ru_top1": 35.0,
+      "visual_ru_top3": 60.0,
+      "visual_ru_top5": 75.0,
+      "visual_ru_mrr": 0.5167857142857142,
+      "spearman_with_teacher_en": 0.4636842105263158,
+      "recall_at_1": 15.84,
+      "recall_at_5": 38.23,
+      "recall_at_10": 49.2,
+      "full_val_mrr": 0.2681,
+      "training_time_sec": 169.46089792251587,
+      "epoch_progression": [
+        {
+          "epoch": 1,
+          "val_loss": 0.6771773013824072,
+          "val_cos_sim": 0.8157783928895608,
+          "anisotropy_ru": 0.8558624386787415,
+          "stress_margin": -0.030852312222123146,
+          "visual_top1_ru": 10.0
+        },
+        {
+          "epoch": 2,
+          "val_loss": 0.6187295508384705,
+          "val_cos_sim": 0.7782481390512906,
+          "anisotropy_ru": 0.763458251953125,
+          "stress_margin": 0.012241268530488014,
+          "visual_top1_ru": 35.0
+        },
+        {
+          "epoch": 3,
+          "val_loss": 0.5979784594560281,
+          "val_cos_sim": 0.7692343777632102,
+          "anisotropy_ru": 0.7135634422302246,
+          "stress_margin": 0.035888828337192535,
+          "visual_top1_ru": 35.0
+        },
+        {
+          "epoch": 4,
+          "val_loss": 0.5920806792882772,
+          "val_cos_sim": 0.7669287389853062,
+          "anisotropy_ru": 0.6979466676712036,
+          "stress_margin": 0.04238665848970413,
+          "visual_top1_ru": 35.0
+        }
+      ]
+    }
+  },
+  "best_loss_type": "align_infonce",
+  "key_findings": {
+    "cone_collapse_observed_in_pure_losses": true,
+    "infonce_margin_gain": 0.10905297845602036,
+    "infonce_recall_at_1_gain": 15.8,
+    "infonce_anisotropy_reduction": 0.30131691694259644
+  }
+}

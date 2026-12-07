@@ -1,0 +1,22 @@
+{
+  "parity_max_diff": 1.1175870895385742e-07,
+  "fp32": {
+    "path": "exports/student_recall.onnx",
+    "size_mb": 111.72,
+    "latency": {
+      "median_ms": 0.35,
+      "mean_ms": 0.36,
+      "p95_ms": 0.44
+    }
+  },
+  "int8": {
+    "path": "exports/student_recall_int8.onnx",
+    "size_mb": 28.11,
+    "compression_ratio": 3.97,
+    "latency": {
+      "median_ms": 0.21,
+      "mean_ms": 0.22,
+      "p95_ms": 0.24
+    }
+  }
+}

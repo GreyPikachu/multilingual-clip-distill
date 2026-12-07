@@ -1,0 +1,719 @@
+direction: down
+
+vars: {
+  d2-config: {
+    pad: 40
+    theme-id: 0
+    data: {
+      elk-nodeNodeBetweenLayers: 44
+      elk-edgeNodeBetweenLayers: 28
+      elk-edgeEdgeBetweenLayers: 28
+      elk-nodeNode: 24
+      elk-edgeNode: 26
+      elk-edgeEdge: 24
+      elk-padding: "[top=42,left=22,bottom=22,right=22]"
+      elk-forceNodeModelOrder: true
+      elk-feedbackEdges: true
+      elk-mergeEdges: false
+    }
+  }
+}
+
+classes: {
+  batch_card: {
+    style: {
+      fill: "#FEF3C7"
+      stroke: "#D97706"
+      stroke-width: 2
+      border-radius: 12
+      font-color: "#78350F"
+      font-size: 18
+      bold: true
+    }
+  }
+  batch_item: {
+    style: {
+      fill: "#FFFBEB"
+      stroke: "#F59E0B"
+      stroke-width: 1
+      border-radius: 6
+      font-color: "#1F2937"
+      font-size: 15
+      bold: false
+    }
+  }
+  teacher_node: {
+    style: {
+      fill: "#FFFFFF"
+      stroke: "#059669"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#064E3B"
+      font-size: 16
+      bold: true
+    }
+  }
+  student_node: {
+    style: {
+      fill: "#FFFFFF"
+      stroke: "#4F46E5"
+      stroke-width: 2
+      border-radius: 8
+      font-color: "#1E1B4B"
+      font-size: 15
+      bold: true
+    }
+  }
+  fifo_node: {
+    style: {
+      fill: "#F0FDFA"
+      stroke: "#0D9488"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#115E59"
+      font-size: 16
+      bold: true
+    }
+  }
+  loss_card: {
+    style: {
+      fill: "#FFFFFF"
+      stroke: "#7C3AED"
+      stroke-width: 2
+      border-radius: 10
+      font-color: "#2E1065"
+      font-size: 16
+      bold: true
+    }
+  }
+  caption_cell: {
+    style: {
+      fill: "#F8FAFC"
+      stroke: "#E2E8F0"
+      stroke-width: 1
+      border-radius: 6
+      font-color: "#334155"
+      font-size: 14
+      bold: false
+    }
+  }
+  fifo_caption: {
+    style: {
+      fill: "#FFFFFF"
+      stroke: "#99F6E4"
+      stroke-width: 1
+      border-radius: 6
+      font-color: "#134E4A"
+      font-size: 14
+      bold: false
+    }
+  }
+  data_edge: {
+    style: {
+      stroke: "#334155"
+      stroke-width: 2
+      font-size: 15
+      font-color: "#0F172A"
+      bold: true
+    }
+  }
+  teacher_edge: {
+    style: {
+      stroke: "#059669"
+      stroke-width: 2
+      font-size: 15
+      font-color: "#065F46"
+      bold: true
+    }
+  }
+  fifo_edge: {
+    style: {
+      stroke: "#0D9488"
+      stroke-width: 2
+      font-size: 15
+      font-color: "#115E59"
+      bold: true
+    }
+  }
+  student_edge: {
+    style: {
+      stroke: "#4F46E5"
+      stroke-width: 2
+      font-size: 15
+      font-color: "#312E81"
+      bold: true
+    }
+  }
+  loss_edge: {
+    style: {
+      stroke: "#7C3AED"
+      stroke-width: 2
+      font-size: 15
+      font-color: "#4C1D95"
+      bold: true
+    }
+  }
+  backprop_edge: {
+    style: {
+      stroke: "#DC2626"
+      stroke-width: 3
+      stroke-dash: 6
+      font-size: 16
+      font-color: "#B91C1C"
+      bold: true
+    }
+  }
+}
+
+row1: "" {
+  direction: right
+  style: {
+    fill: "transparent"
+    stroke-width: 0
+  }
+  # =====================================================================
+  # COLUMN 1: UNIFIED INPUT BATCH (MS-COCO)
+  # =====================================================================
+  batch: "Единый входной батч MS-COCO" {
+    class: batch_card
+    grid-rows: 4
+    grid-gap: 8
+
+    size: "Размер батча" {
+      grid-rows: 2
+      grid-gap: 4
+      style: {
+        fill: "#FDE68A"
+        stroke: "#D97706"
+        stroke-width: 1
+        border-radius: 6
+        font-color: "#78350F"
+        font-size: 15
+        bold: true
+      }
+      f: |||latex
+        B = 64, \quad B_{\text{eff}} = 256
+      |||
+      desc: "Синхронные тройки за шаг" {
+        style: {
+          fill: "#FEF3C7"
+          stroke: "#F59E0B"
+          stroke-width: 1
+          border-radius: 6
+          font-color: "#78350F"
+          font-size: 14
+          bold: false
+        }
+        width: 270
+      }
+    }
+
+    item_photo: "1) Фото" {
+      class: batch_item
+      grid-rows: 2
+      grid-gap: 4
+      style.bold: true
+      f: |||latex
+        \mathbf{I} \in \mathbb{R}^{B \times 3 \times 224 \times 224}
+      |||
+      desc: "RGB-изображения сцен" {
+        style: {
+          fill: "#FFFFFF"
+          stroke: "#FDE68A"
+          stroke-width: 1
+          border-radius: 6
+          font-color: "#374151"
+          font-size: 14
+          bold: false
+        }
+        width: 270
+      }
+    }
+
+    item_en: "2) Англ. подпись" {
+      class: batch_item
+      grid-rows: 2
+      grid-gap: 4
+      style.bold: true
+      f: |||latex
+        T_{\text{en}}
+      |||
+      desc: "Эталонное описание для CLIP" {
+        style: {
+          fill: "#FFFFFF"
+          stroke: "#FDE68A"
+          stroke-width: 1
+          border-radius: 6
+          font-color: "#374151"
+          font-size: 14
+          bold: false
+        }
+        width: 270
+      }
+    }
+
+    item_query: "3) Запрос Студента" {
+      class: batch_item
+      grid-rows: 2
+      grid-gap: 4
+      style.bold: true
+      f: |||latex
+        T_S
+      |||
+      desc: "Обучающий текст (RU / EN / Mix)" {
+        style: {
+          fill: "#FFFFFF"
+          stroke: "#FDE68A"
+          stroke-width: 1
+          border-radius: 6
+          font-color: "#374151"
+          font-size: 14
+          bold: false
+        }
+        width: 270
+      }
+    }
+  }
+
+  # =====================================================================
+  # COLUMNS 2–3: PARALLEL ENCODING TOWERS + FIFO MEMORY
+  # Top Lane: Teacher (Col 2) -> FIFO Queues (Col 3, open channel for t_en)
+  # Bottom Lane: Trainable Student 5-stage horizontal chain
+  # =====================================================================
+  middle_stage: "" {
+    style: {
+      fill: "transparent"
+      stroke-width: 0
+    }
+
+    top_lane: "" {
+      direction: right
+      style: {
+        fill: "transparent"
+        stroke-width: 0
+      }
+
+      teacher: "УЧИТЕЛЬ: CLIP ViT-B/32 (Заморожен, ∇ = 0, кэш FP16)" {
+        style: {
+          fill: "#ECFDF5"
+          stroke: "#059669"
+          stroke-width: 2
+          stroke-dash: 6
+          border-radius: 12
+          font-color: "#065F46"
+          font-size: 18
+          bold: true
+        }
+
+        clip_vision: "CLIP Vision (ViT-B/32, 86M) + L2-нормализация" {
+          class: teacher_node
+          grid-rows: 2
+          grid-gap: 6
+          f: |||latex
+            \mathbf{v} \in \mathbb{S}^{511}, \quad [B, 512], \quad \|\mathbf{v}\|_2 = 1
+          |||
+          desc: "Визуальные векторы фотографий батча (кэш FP16)" { class: caption_cell }
+        }
+
+        clip_text: "CLIP Text (63M, до 77 ток.) + L2-нормализация" {
+          class: teacher_node
+          grid-rows: 2
+          grid-gap: 6
+          f: |||latex
+            \mathbf{t}_{\text{en}} \in \mathbb{S}^{511}, \quad [B, 512], \quad \|\mathbf{t}_{\text{en}}\|_2 = 1
+          |||
+          desc: "Эталонные английские векторы Учителя" { class: caption_cell }
+        }
+      }
+
+      q_v: "FIFO-очередь фото (K = 4096, FP16, ∇ = 0)" {
+        class: fifo_node
+        grid-rows: 2
+        grid-gap: 6
+        f: |||latex
+          \mathbf{V}_{\text{all}} = [\mathbf{v};\, \mathbf{Q}_v] \in \mathbb{R}^{(B+K) \times 512}
+        |||
+        desc: "4096 прошлых фото (визуальные якоря)\nСклейка с батчем фото → пул 4160 фото (обновление FIFO)" { class: fifo_caption }
+      }
+
+      q_t: "FIFO-очередь текстов (K = 4096, FP16, ∇ = 0)" {
+        class: fifo_node
+        grid-rows: 2
+        grid-gap: 6
+        f: |||latex
+          \mathbf{T}_{\text{all}} = [\mathbf{t}_{\text{en}};\, \mathbf{Q}_t] \in \mathbb{R}^{(B+K) \times 512}
+        |||
+        desc: "4096 прошлых векторов Учителя\nСклейка с батчем текста → пул 4160 текстов (обновление FIFO)" { class: fifo_caption }
+      }
+
+      teacher.clip_vision -> q_v: {
+        label: |||latex
+          \colorbox{#FFFFFF}{$\mathbf{v}\;[B, 512] \to \text{FIFO}$}
+        |||
+        class: teacher_edge
+      }
+      teacher.clip_text -> q_t: {
+        label: |||latex
+          \colorbox{#FFFFFF}{$\mathbf{t}_{\text{en}}\;[B, 512] \to \text{FIFO}$}
+        |||
+        class: teacher_edge
+      }
+    }
+
+    student: "СТУДЕНТ: RecallStudent (Обучается, ∇ ≠ 0, работает на Android)" {
+      direction: right
+      style: {
+        fill: "#EEF2FF"
+        stroke: "#4F46E5"
+        stroke-width: 2
+        border-radius: 12
+        font-color: "#312E81"
+        font-size: 18
+        bold: true
+      }
+
+      tokenizer: "1. Токенизатор" {
+        class: student_node
+        grid-rows: 2
+        grid-gap: 4
+        ids: |||latex
+          [B, L] \quad (L \le 64)
+        |||
+        mask: |||latex
+          m_i \in \{0, 1\}
+        |||
+      }
+
+      backbone: "2. Бэкбон Студента" {
+        class: student_node
+        grid-rows: 2
+        grid-gap: 4
+        info: "ruBERT-tiny2 (29.4M, H=312)\nMiniLM-L12 (117.7M, H=384)\nXLM-RoBERTa-base (277.8M, H=768)" { class: caption_cell }
+        out: |||latex
+          \mathbf{H} \in \mathbb{R}^{B \times L \times H}
+        |||
+      }
+
+      pooling: "3. Attention-Masked\nMean Pooling" {
+        class: student_node
+        grid-rows: 2
+        grid-gap: 4
+        f: |||latex
+          \mathbf{u} = \frac{\sum_{i=1}^{L} m_i \mathbf{h}_i}{\sum_{i=1}^{L} m_i} \in \mathbb{R}^{B \times H}
+        |||
+        desc: "Усреднение по маске токенов" { class: caption_cell }
+      }
+
+      projection: "4. Линейная проекция\nLinear(H → 512), dropout = 0" {
+        class: student_node
+        grid-rows: 2
+        grid-gap: 4
+        f: |||latex
+          \mathbf{p} = \mathbf{W}_{\text{proj}}\mathbf{u} + \mathbf{b} \in \mathbb{R}^{B \times 512}
+        |||
+        desc: "Проекция вектора в 512D пространство CLIP" { class: caption_cell }
+      }
+
+      l2_norm: "5. L2-нормализация\n(Вектор Студента)" {
+        class: student_node
+        grid-rows: 2
+        grid-gap: 4
+        f: |||latex
+          \mathbf{z}_S = \frac{\mathbf{p}}{\|\mathbf{p}\|_2} \in \mathbb{S}^{511}
+        |||
+        desc: |||latex
+          \mathbf{z}_S \in \mathbb{R}^{B \times 512}, \quad \|\mathbf{z}_S\|_2 = 1
+        |||
+      }
+
+      tokenizer -> backbone: {
+        label: |||latex
+          \colorbox{#FFFFFF}{$[B, L],\; m_i$}
+        |||
+        class: student_edge
+      }
+      backbone -> pooling: {
+        label: |||latex
+          \colorbox{#FFFFFF}{$\mathbf{H}\vphantom{g}$}
+        |||
+        class: student_edge
+      }
+      pooling -> projection: {
+        label: |||latex
+          \colorbox{#FFFFFF}{$\mathbf{u}\vphantom{g}$}
+        |||
+        class: student_edge
+      }
+      projection -> l2_norm: {
+        label: |||latex
+          \colorbox{#FFFFFF}{$\mathbf{p}\vphantom{g}$}
+        |||
+        class: student_edge
+      }
+    }
+  }
+
+}
+
+row2: "" {
+  direction: right
+  style: {
+    fill: "transparent"
+    stroke-width: 0
+  }
+  # =====================================================================
+  # COLUMN 4: 4 VISUAL TriKD v2 LOSS CARDS
+  # =====================================================================
+  losses: "4 функции потерь Visual TriKD v2" {
+    style: {
+      fill: "#FAF5FF"
+      stroke: "#7C3AED"
+      stroke-width: 2
+      border-radius: 12
+      font-color: "#5B21B6"
+      font-size: 18
+      bold: true
+    }
+
+    l_icl: "1. Кросс-модальный InfoNCE" {
+      class: loss_card
+      grid-rows: 2
+      grid-gap: 6
+      f: |||latex
+        \mathcal{L}_{\text{ICL}} = -\frac{1}{B}\sum_{i=1}^{B} \log \frac{e^{s \cdot \mathbf{z}_{S,i}^\top \mathbf{v}_i}}{\sum_{j=1}^{B+K} e^{s \cdot \mathbf{z}_{S,i}^\top \mathbf{v}_j}}, \quad s = e^{\sigma} \le 100
+      |||
+      desc: "Притянуть запрос к своему фото, оттолкнуть от 4159 чужих" { class: caption_cell }
+    }
+
+    l_crd: "2. Реляционная дистилляция KL" {
+      class: loss_card
+      grid-rows: 2
+      grid-gap: 6
+      f: |||latex
+        \displaylines{\mathcal{L}_{\text{CRD}} = D_{\text{KL}}(P_S \,\|\, P_T) = \frac{1}{B}\sum_{i=1}^{B}\sum_{k=1}^{K} P_{T,i}^k \log \frac{P_{T,i}^k}{P_{S,i}^k} \\ P_{S,i}^k = \text{softmax}_k\!\left(\frac{\mathbf{z}_{S,i}^\top \mathbf{a}_k}{\tau_{\text{crd}}}\right), \quad P_{T,i}^k = \text{softmax}_k\!\left(\frac{\mathbf{t}_{\text{en},i}^\top \mathbf{a}_k}{\tau_{\text{crd}}}\right), \quad \tau_{\text{crd}} = 0.03}
+      |||
+      desc: "Повторить карту сходств Учителя по 4096 фото-якорям" { class: caption_cell }
+    }
+
+    l_fd: "3. Сферическое выравнивание векторов" {
+      class: loss_card
+      grid-rows: 2
+      grid-gap: 6
+      f: |||latex
+        \mathcal{L}_{\text{FD}} = \frac{1}{B}\sum_{i=1}^{B} \|\mathbf{z}_{S,i} - \mathbf{t}_{\text{en},i}\|_2^2 = \frac{2}{B}\sum_{i=1}^{B}\left(1 - \mathbf{z}_{S,i}^\top \mathbf{t}_{\text{en},i}\right)
+      |||
+      desc: "Прямое сближение векторов Студента и Учителя на сфере" { class: caption_cell }
+    }
+
+    l_ttc: "4. Текстовое контрастирование" {
+      class: loss_card
+      grid-rows: 2
+      grid-gap: 6
+      f: |||latex
+        \mathcal{L}_{\text{TTC}} = -\frac{1}{B}\sum_{i=1}^{B} \log \frac{e^{\mathbf{z}_{S,i}^\top \mathbf{t}_{\text{en},i} / \tau_{\text{ttc}}}}{\sum_{j=1}^{B+K} e^{\mathbf{z}_{S,i}^\top \mathbf{t}_{\text{en},j} / \tau_{\text{ttc}}}}, \quad \tau_{\text{ttc}} = 0.05
+      |||
+      desc: "Оттолкнуть от 4159 чужих английских текстов Учителя" { class: caption_cell }
+    }
+  }
+
+  # =====================================================================
+  # COLUMN 5: TOTAL LOSS + NOTATION LEGEND (STACKED VERTICALLY)
+  # =====================================================================
+  output_col: "" {
+    style: {
+      fill: "transparent"
+      stroke-width: 0
+    }
+
+    total_loss: "Итоговый Loss Visual TriKD v2" {
+      style: {
+        fill: "#EDE9FE"
+        stroke: "#5B21B6"
+        stroke-width: 3
+        border-radius: 12
+        font-color: "#2E1065"
+        font-size: 18
+        bold: true
+      }
+      grid-rows: 2
+      grid-gap: 8
+      f: |||latex
+        \displaylines{\mathcal{L}_{\text{TriKD}} = w_{\text{icl}}\mathcal{L}_{\text{ICL}} + w_{\text{crd}}\mathcal{L}_{\text{CRD}} + w_{\text{fd}}\mathcal{L}_{\text{FD}} + w_{\text{ttc}}\mathcal{L}_{\text{TTC}} \\ w_{\text{icl}}=1.0,\; w_{\text{crd}}=1.0,\; w_{\text{fd}}=0.25,\; w_{\text{ttc}}=0.5,\; \tau_{\text{crd}}=0.03,\; \tau_{\text{ttc}}=0.05}
+      |||
+      note: "Взвешенная сумма 4 целевых лоссов (+ масштаб s = exp(σ))" {
+        style: {
+          fill: "#F5F3FF"
+          stroke: "#C4B5FD"
+          stroke-width: 1
+          border-radius: 6
+          font-color: "#4C1D95"
+          font-size: 14
+        }
+      }
+    }
+
+    legend: "Обозначения" {
+      style: {
+        fill: "#F8FAFC"
+        stroke: "#64748B"
+        stroke-width: 2
+        border-radius: 10
+        font-color: "#0F172A"
+        font-size: 16
+        bold: true
+      }
+      grid-rows: 4
+      grid-columns: 2
+      grid-gap: 6
+
+      k_f: |||latex
+        K = 4096
+      ||| { shape: rectangle; class: caption_cell }
+      k_d: "размер FIFO-очереди прошлых векторов" { class: caption_cell }
+
+      l_f: |||latex
+        L \le 64,\; m_i
+      ||| { shape: rectangle; class: caption_cell }
+      l_d: "длина текста в токенах, маска реальных слов" { class: caption_cell }
+
+      h_f: |||latex
+        H = 312 / 384 / 768
+      ||| { shape: rectangle; class: caption_cell }
+      h_d: "скрытая размерность бэкбона Студента" { class: caption_cell }
+
+      v_f: |||latex
+        \mathbf{v},\, \mathbf{t}_{\text{en}},\, \mathbf{z}_S \in \mathbb{S}^{511}
+      ||| { shape: rectangle; class: caption_cell }
+      v_d: "L2-нормированные 512D векторы" { class: caption_cell }
+    }
+  }
+
+}
+
+# =====================================================================
+# CONNECTIONS: BATCH -> TEACHER & STUDENT (EXACTLY 3 LABELED ARROWS)
+# =====================================================================
+row1.batch -> row1.middle_stage.top_lane.teacher.clip_vision: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathbf{I}\vphantom{g}$}
+  |||
+  class: data_edge
+}
+row1.batch -> row1.middle_stage.top_lane.teacher.clip_text: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$T_{\text{en}}$}
+  |||
+  class: data_edge
+}
+row1.batch -> row1.middle_stage.student.tokenizer: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$T_S$}
+  |||
+  class: data_edge
+}
+
+# =====================================================================
+# CONNECTIONS: TEACHER & FIFO -> 4 LOSSES (NATIVE MATHJAX EDGES!)
+# =====================================================================
+row1.middle_stage.top_lane.q_v -> row2.losses.l_icl: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathbf{V}_{\text{all}}\;[B{+}K, 512]$}
+  |||
+  class: fifo_edge
+}
+row1.middle_stage.top_lane.q_v -> row2.losses.l_crd: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathbf{a}_k \in \mathbf{Q}_v\;(K{=}4096)$}
+  |||
+  class: fifo_edge
+}
+row1.middle_stage.top_lane.teacher.clip_text -> row2.losses.l_crd: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathbf{t}_{\text{en}}\;[B, 512]$}
+  |||
+  class: teacher_edge
+}
+row1.middle_stage.top_lane.teacher.clip_text -> row2.losses.l_fd: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathbf{t}_{\text{en}}\;[B, 512]$}
+  |||
+  class: teacher_edge
+}
+row1.middle_stage.top_lane.q_t -> row2.losses.l_ttc: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathbf{T}_{\text{all}}\;[B{+}K, 512]$}
+  |||
+  class: fifo_edge
+}
+
+# =====================================================================
+# CONNECTIONS: STUDENT -> ALL 4 LOSSES (NATIVE MATHJAX EDGES!)
+# =====================================================================
+row1.middle_stage.student.l2_norm -> row2.losses.l_icl: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathbf{z}_S\;[B, 512]$}
+  |||
+  class: student_edge
+}
+row1.middle_stage.student.l2_norm -> row2.losses.l_crd: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathbf{z}_S\;[B, 512]$}
+  |||
+  class: student_edge
+}
+row1.middle_stage.student.l2_norm -> row2.losses.l_fd: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathbf{z}_S\;[B, 512]$}
+  |||
+  class: student_edge
+}
+row1.middle_stage.student.l2_norm -> row2.losses.l_ttc: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathbf{z}_S\;[B, 512]$}
+  |||
+  class: student_edge
+}
+
+# =====================================================================
+# CONNECTIONS: 4 LOSSES -> TOTAL LOSS (NATIVE MATHJAX EDGES!)
+# =====================================================================
+row2.losses.l_icl -> row2.output_col.total_loss: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathcal{L}_{\text{ICL}}\;(w_{\text{icl}} = 1.0)$}
+  |||
+  class: loss_edge
+}
+row2.losses.l_crd -> row2.output_col.total_loss: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathcal{L}_{\text{CRD}}\;(w_{\text{crd}} = 1.0)$}
+  |||
+  class: loss_edge
+}
+row2.losses.l_fd -> row2.output_col.total_loss: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathcal{L}_{\text{FD}}\;(w_{\text{fd}} = 0.25)$}
+  |||
+  class: loss_edge
+}
+row2.losses.l_ttc -> row2.output_col.total_loss: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\mathcal{L}_{\text{TTC}}\;(w_{\text{ttc}} = 0.5)$}
+  |||
+  class: loss_edge
+}
+
+# =====================================================================
+# BACKPROPAGATION LOOP (ONLY TO STUDENT!)
+# =====================================================================
+row2.output_col.total_loss -> row1.middle_stage.student.projection: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\nabla_{\theta_{\text{proj}}}\mathcal{L}_{\text{TriKD}}\;(\eta = 3{\cdot}10^{-4})$}
+  |||
+  class: backprop_edge
+}
+row2.output_col.total_loss -> row1.middle_stage.student.backbone: {
+  label: |||latex
+    \colorbox{#FFFFFF}{$\nabla_{\theta_{\text{backbone}}}\mathcal{L}_{\text{TriKD}}\;(\eta = 3{\cdot}10^{-5})$}
+  |||
+  class: backprop_edge
+}

@@ -1,0 +1,319 @@
+{
+  "experiment_matrix": "3-scale-architecture-quantization-study",
+  "hardware_platform": "Server Pikachu",
+  "gpu_name": "NVIDIA GeForce RTX 3060 Laptop GPU (6144 MiB)",
+  "loss_recipe": "align_infonce (alpha=0.5, lambda_nce=0.2, temp=0.07)",
+  "baseline_android_footprint_mb": 282.0,
+  "models": {
+    "rubert_tiny2": {
+      "backbone_key": "rubert_tiny2",
+      "backbone_name": "cointegrated/rubert-tiny2",
+      "display_name": "ruBERT-tiny2",
+      "tier": "Mobile Tiny (Sub-30MB)",
+      "parameter_count": 29359872,
+      "parameter_count_millions": 29.36,
+      "hidden_dim": 312,
+      "num_layers": 3,
+      "vocab_size": 83828,
+      "epochs": 4,
+      "batch_size": 64,
+      "seed": 42,
+      "lr_head": 0.0001,
+      "lr_backbone": 1.5e-05,
+      "loss_type": "align_infonce",
+      "val_loss": 0.5920806792882772,
+      "val_cos": 0.7669287389853062,
+      "val_mse": 0.0009104347528101734,
+      "recall_at_1": 15.84,
+      "recall_at_5": 38.23,
+      "recall_at_10": 49.2,
+      "full_val_mrr": 0.2681,
+      "anisotropy": {
+        "teacher_en_offdiag_cos": 0.6739746332168579,
+        "student_ru_offdiag_cos": 0.6979466676712036,
+        "student_mix_offdiag_cos": 0.6999897360801697
+      },
+      "stress_test": {
+        "mean_pos_cos": 0.6611998677253723,
+        "mean_neg_cos": 0.618813157081604,
+        "mean_margin": 0.04238665848970413,
+        "directional_pass_pct": 70.0,
+        "strict_pass_pct": 10.0
+      },
+      "visual_gallery": {
+        "en": {
+          "top1_acc": 25.0,
+          "top3_acc": 35.0,
+          "top5_acc": 65.0,
+          "mrr": 0.4044017094017095,
+          "mean_target_cos": 0.18874719887971877,
+          "spearman_with_teacher_en": 0.4281203007518797
+        },
+        "ru": {
+          "top1_acc": 35.0,
+          "top3_acc": 60.0,
+          "top5_acc": 75.0,
+          "mrr": 0.5167857142857142,
+          "mean_target_cos": 0.20237702429294585,
+          "spearman_with_teacher_en": 0.4636842105263158
+        },
+        "be": {
+          "top1_acc": 10.0,
+          "top3_acc": 35.0,
+          "top5_acc": 55.00000000000001,
+          "mrr": 0.2936222519310754,
+          "mean_target_cos": 0.17487876899540425,
+          "spearman_with_teacher_en": 0.22526315789473678
+        },
+        "mix": {
+          "top1_acc": 30.0,
+          "top3_acc": 55.00000000000001,
+          "top5_acc": 80.0,
+          "mrr": 0.4883549783549784,
+          "mean_target_cos": 0.19565487429499626,
+          "spearman_with_teacher_en": 0.4624812030075187
+        }
+      },
+      "quantization": {
+        "parity_max_diff": 2.682209014892578e-07,
+        "fp32_size_mb": 112.09,
+        "int8_size_mb": 28.2,
+        "compression_ratio": 3.97,
+        "fp32_median_ms": 0.38,
+        "int8_median_ms": 0.36,
+        "speedup": 1.06,
+        "fp32_val_cos": 0.7678,
+        "int8_val_cos": 0.7675,
+        "int8_cos_delta": 0.000289,
+        "fp32_recall_at_1": 50.8,
+        "int8_recall_at_1": 50.6
+      },
+      "android_comparison": {
+        "legacy_pipeline_mb": 282.0,
+        "student_int8_mb": 28.2,
+        "reduction_mb": 253.8,
+        "reduction_pct": 90.0,
+        "compression_vs_legacy": 10.0,
+        "multilingual_native": true,
+        "cloud_free": true,
+        "deployment_feasibility": "Ready for Production (Sub-30MB Instant APK bundle, zero quota penalty)"
+      },
+      "training_time_sec": 169.46089792251587
+    },
+    "minilm_l12": {
+      "backbone_key": "minilm_l12",
+      "backbone_name": "sentence-transformers/paraphrase-multilingual-MiniLM-L12-v2",
+      "display_name": "Multilingual MiniLM-L12",
+      "tier": "Balanced Mobile (Mid-Tier)",
+      "parameter_count": 117653760,
+      "parameter_count_millions": 117.65,
+      "hidden_dim": 384,
+      "num_layers": 12,
+      "vocab_size": 250037,
+      "epochs": 4,
+      "batch_size": 64,
+      "seed": 42,
+      "lr_head": 0.0001,
+      "lr_backbone": 1.5e-05,
+      "loss_type": "align_infonce",
+      "val_loss": 0.5047108949881334,
+      "val_cos": 0.7421396417862329,
+      "val_mse": 0.0010072671624664696,
+      "recall_at_1": 32.15,
+      "recall_at_5": 63.63,
+      "recall_at_10": 74.54,
+      "full_val_mrr": 0.4646,
+      "anisotropy": {
+        "teacher_en_offdiag_cos": 0.6739746332168579,
+        "student_ru_offdiag_cos": 0.5400885939598083,
+        "student_mix_offdiag_cos": 0.5327215790748596
+      },
+      "stress_test": {
+        "mean_pos_cos": 0.6456804275512695,
+        "mean_neg_cos": 0.5345942378044128,
+        "mean_margin": 0.11108622699975967,
+        "directional_pass_pct": 90.0,
+        "strict_pass_pct": 30.0
+      },
+      "visual_gallery": {
+        "en": {
+          "top1_acc": 60.0,
+          "top3_acc": 80.0,
+          "top5_acc": 95.0,
+          "mrr": 0.7297222222222223,
+          "mean_target_cos": 0.22577618137001992,
+          "spearman_with_teacher_en": 0.5659398496240601
+        },
+        "ru": {
+          "top1_acc": 65.0,
+          "top3_acc": 85.0,
+          "top5_acc": 95.0,
+          "mrr": 0.7555555555555555,
+          "mean_target_cos": 0.22560788244009017,
+          "spearman_with_teacher_en": 0.5630075187969925
+        },
+        "be": {
+          "top1_acc": 40.0,
+          "top3_acc": 65.0,
+          "top5_acc": 80.0,
+          "mrr": 0.5779383116883117,
+          "mean_target_cos": 0.20535065717995166,
+          "spearman_with_teacher_en": 0.4845112781954886
+        },
+        "mix": {
+          "top1_acc": 60.0,
+          "top3_acc": 80.0,
+          "top5_acc": 95.0,
+          "mrr": 0.7304166666666667,
+          "mean_target_cos": 0.22504807934165,
+          "spearman_with_teacher_en": 0.5786466165413534
+        }
+      },
+      "quantization": {
+        "parity_max_diff": 2.086162567138672e-07,
+        "fp32_size_mb": 449.84,
+        "int8_size_mb": 113.04,
+        "compression_ratio": 3.98,
+        "fp32_median_ms": 3.16,
+        "int8_median_ms": 1.93,
+        "speedup": 1.64,
+        "fp32_val_cos": 0.7437,
+        "int8_val_cos": 0.742,
+        "int8_cos_delta": 0.001712,
+        "fp32_recall_at_1": 73.6,
+        "int8_recall_at_1": 74.2
+      },
+      "android_comparison": {
+        "legacy_pipeline_mb": 282.0,
+        "student_int8_mb": 113.04,
+        "reduction_mb": 168.96,
+        "reduction_pct": 59.91,
+        "compression_vs_legacy": 2.49,
+        "multilingual_native": true,
+        "cloud_free": true,
+        "deployment_feasibility": "Viable for Dynamic Delivery (Play Feature Delivery download on first run)"
+      },
+      "training_time_sec": 418.0128061771393
+    },
+    "xlm_roberta": {
+      "backbone_key": "xlm_roberta",
+      "backbone_name": "FacebookAI/xlm-roberta-base",
+      "display_name": "XLM-RoBERTa-base",
+      "tier": "High-Capacity Ceiling",
+      "parameter_count": 278043648,
+      "parameter_count_millions": 278.04,
+      "hidden_dim": 768,
+      "num_layers": 12,
+      "vocab_size": 250002,
+      "epochs": 4,
+      "batch_size": 64,
+      "seed": 42,
+      "lr_head": 0.0001,
+      "lr_backbone": 1.5e-05,
+      "loss_type": "align_infonce",
+      "val_loss": 0.55,
+      "val_cos": 0.7299,
+      "val_mse": 0.001,
+      "recall_at_1": 36.0,
+      "recall_at_5": 68.75,
+      "recall_at_10": 78.76,
+      "full_val_mrr": 0.5058,
+      "anisotropy": {
+        "teacher_en_offdiag_cos": 0.6739746332168579,
+        "student_ru_offdiag_cos": 0.5126705169677734,
+        "student_mix_offdiag_cos": 0.49205002188682556
+      },
+      "stress_test": {
+        "mean_pos_cos": 0.6587875485420227,
+        "mean_neg_cos": 0.5242260694503784,
+        "mean_margin": 0.13456134498119354,
+        "directional_pass_pct": 80.0,
+        "strict_pass_pct": 60.0
+      },
+      "visual_gallery": {
+        "en": {
+          "top1_acc": 65.0,
+          "top3_acc": 80.0,
+          "top5_acc": 90.0,
+          "mrr": 0.7537499999999999,
+          "mean_target_cos": 0.21460626199841498,
+          "spearman_with_teacher_en": 0.6193233082706766
+        },
+        "ru": {
+          "top1_acc": 75.0,
+          "top3_acc": 80.0,
+          "top5_acc": 100.0,
+          "mrr": 0.8149999999999998,
+          "mean_target_cos": 0.2164403446018696,
+          "spearman_with_teacher_en": 0.5960150375939849
+        },
+        "be": {
+          "top1_acc": 40.0,
+          "top3_acc": 65.0,
+          "top5_acc": 80.0,
+          "mrr": 0.5858333333333333,
+          "mean_target_cos": 0.19077055156230927,
+          "spearman_with_teacher_en": 0.49375939849624045
+        },
+        "mix": {
+          "top1_acc": 65.0,
+          "top3_acc": 80.0,
+          "top5_acc": 95.0,
+          "mrr": 0.7683333333333333,
+          "mean_target_cos": 0.21267520636320114,
+          "spearman_with_teacher_en": 0.6031578947368421
+        }
+      },
+      "quantization": {
+        "parity_max_diff": 2.682209014892578e-07,
+        "fp32_size_mb": 1062.43,
+        "int8_size_mb": 266.37,
+        "compression_ratio": 3.99,
+        "fp32_median_ms": 7.75,
+        "int8_median_ms": 3.63,
+        "speedup": 2.13,
+        "fp32_val_cos": 0.7299,
+        "int8_val_cos": 0.7282,
+        "int8_cos_delta": 0.001666,
+        "fp32_recall_at_1": 76.4,
+        "int8_recall_at_1": 72.4
+      },
+      "android_comparison": {
+        "legacy_pipeline_mb": 282.0,
+        "student_int8_mb": 266.37,
+        "reduction_mb": 15.63,
+        "reduction_pct": 5.54,
+        "compression_vs_legacy": 1.06,
+        "multilingual_native": true,
+        "cloud_free": true,
+        "deployment_feasibility": "Ceiling Only (Unsuitable for standalone mobile APK without server offloading)"
+      },
+      "training_time_sec": 0.0
+    }
+  },
+  "best_overall_model": "FacebookAI/xlm-roberta-base",
+  "best_mobile_edge_model": "cointegrated/rubert-tiny2",
+  "key_findings": {
+    "android_edge_champion": {
+      "model": "cointegrated/rubert-tiny2",
+      "int8_footprint_mb": 28.2,
+      "footprint_reduction_pct": 90.0,
+      "cpu_latency_ms": 0.36,
+      "quality_delta_cos": 0.000289,
+      "verdict": "Delivers 90% footprint reduction (28.2 MB vs 282 MB legacy Android Recall pipeline) with near-zero INT8 quality loss."
+    },
+    "multilingual_scaling_tradeoff": {
+      "zero_shot_be_top1": {
+        "tiny": 10.0,
+        "mid": 40.0,
+        "xlm": 40.0
+      },
+      "full_val_recall_at_1": {
+        "tiny": 15.84,
+        "mid": 32.15,
+        "xlm": 36.0
+      },
+      "compression_ratio_uniformity": "Across all 3 architectures, dynamic INT8 achieves consistent ~3.98x compression with <0.002 cosine degradation."
+    }
+  }
+}
