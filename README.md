@@ -25,7 +25,7 @@
 
 <br />
 
-<img src="reports/diagrams/readme_kpi_curves_dark.png" width="95%" alt="Visual TriKD v2 KPI Summary and Convergence Curves" />
+<img src="reports/diagrams/readme_kpi_curves_dark.png" width="100%" alt="Visual TriKD v2 KPI Summary and Convergence Curves" />
 
 </div>
 
@@ -81,21 +81,21 @@ $$
 Оценка выполнена на расширенном мультиязычном бенчмарке **XTD-10** (`1000` пар изображение–подпись на 9 языках: 8 базовых языков бенчмарка и дополнительно добавленный **BE**).
 
 <div align="center">
-  <img src="reports/diagrams/readme_xtd10_9langs_dark.png" width="95%" alt="XTD-10 9 Languages Recall@1 Dark Chart" />
+  <img src="reports/diagrams/readme_xtd10_9langs_dark.png" width="100%" alt="XTD-10 9 Languages Recall@1 Dark Chart" />
 </div>
 
 <br />
 
-| Модель | Параметры | EN | RU | BE | IT | ES | PL | ZH | TR | KO |
-| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| Teacher CLIP ViT-B/32 | 151M | 53.9% | 0.4% | 0.3% | 10.1% | 16.9% | 2.2% | 1.2% | 1.1% | 0.3% |
-| v1 ruBERT-tiny2 (Tatoeba + MLP) | 29M | 2.4% | 1.8% | 0.1% | 0.2% | 0.3% | 0.1% | 0.0% | 0.2% | 0.0% |
-| **v2 ruBERT-tiny2** | **29.4M** | 58.5% | 48.9% | 6.5% | 3.2% | 1.5% | 1.4% | 0.1% | 0.3% | 0.2% |
-| **v2 MiniLM-L12 Bilingual** | 117.7M | 60.1% | 52.7% | 27.4% | 49.4% | 50.6% | 51.7% | 54.0% | 47.2% | 43.2% |
-| **v2 MiniLM-L12 Multi-EU** | **117.7M** | **60.8%** | **54.1%** | 28.5% | **56.8%** | **51.9%** | **53.6%** | **56.0%** | **47.6%** | **45.3%** |
-| **v2 XLM-RoBERTa-base** | 277.8M | 58.7% | 50.6% | **36.6%** | 41.2% | 41.6% | 46.2% | 42.3% | 28.4% | 29.8% |
+| Модель | Параметры | EN | RU | BE | ZH (Zero-Shot) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Teacher CLIP ViT-B/32 | 151M | 53.9% | 0.4% | 0.3% | 1.2% |
+| v1 ruBERT-tiny2 (Tatoeba + MLP) | 29M | 2.4% | 1.8% | 0.1% | 0.0% |
+| **v2 ruBERT-tiny2** | **29.4M** | 58.5% | 48.9% | 6.5% | 0.1% |
+| **v2 MiniLM-L12 Bilingual** | 117.7M | 60.1% | 52.7% | 27.4% | 54.0% |
+| **v2 MiniLM-L12 Multi-EU** | **117.7M** | **60.8%** | **54.1%** | 28.5% | **56.0%** |
+| **v2 XLM-RoBERTa-base** | 277.8M | 58.7% | 50.6% | **36.6%** | 42.3% |
 
-После динамического квантования **INT8 ONNX** веса сжимаются в **3.98x**, а потеря точности на XTD-10 составляет от `0.1` до `1.1` п.п.: например, `v2 ruBERT-tiny2 INT8` сохраняет `48.8%` на RU, а `v2 MiniLM Multi-EU INT8` — `53.0%` на RU и `55.0%` Zero-Shot на ZH.
+Полные значения по всем 9 языкам (включая `IT`, `ES`, `PL`, `TR`, `KO`) показаны на графике выше и в [интерактивном дашборде](reports/recall_interactive_dashboard.html). После динамического квантования **INT8 ONNX** веса сжимаются в **3.98x**, а просадка на XTD-10 составляет от `0.1` до `1.1` п.п.: `v2 ruBERT-tiny2 INT8` сохраняет `48.8%` на RU, а `v2 MiniLM Multi-EU INT8` — `53.0%` на RU и `55.0%` на ZH.
 
 ---
 
@@ -103,18 +103,18 @@ $$
 
 Натурные замеры выполнены на смартфоне **Xiaomi Redmi Note 10S** (MediaTek Helio G95) и однопоточном серверном CPU в сравнении со старым пайплайном приложения Recall (`Google ML Kit Translate + CLIP Text TFLite`).
 
-| Конфигурация | Размер INT8 | Сжатие | Задержка CPU (1 поток) | Отклик на Redmi Note 10S | RU Recall@1 (INT8) | Назначение |
-| :--- | :---: | :---: | :---: | :---: | :---: | :--- |
-| Legacy (ML Kit + CLIP TFLite) | 282.0 МБ | 1.00x | — | ~2700 мс (~2.7 с) | 0.4% (без пер.) | Превышает бюджет |
-| **Tier 1: v2 ruBERT-tiny2 (INT8)** | **28.1 МБ** | **3.98x** | **0.36 мс** | **2–4 мс** | 48.8% | Instant APK (до 30 МБ) |
-| Tier 2: v2 MiniLM Bilingual (INT8) | 112.9 МБ | 3.98x | 1.91 мс | 4–8 мс | 52.6% | Play Feature Delivery |
-| **Tier 2: v2 MiniLM Multi-EU (INT8)** | **112.9 МБ** | **3.98x** | **2.19 мс** | **4–8 мс** | **53.0%** | Парето-оптимум |
-| Tier 3: v2 XLM-RoBERTa-base (INT8) | 265.8 МБ | 3.99x | 3.73 мс | 8–15 мс | 49.4% | Избыточно для моб. |
+| Конфигурация | Размер INT8 | Сжатие | Задержка CPU (1 поток) | Отклик на Redmi Note 10S | RU Recall@1 (INT8) |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| Legacy (ML Kit + CLIP TFLite) | 282.0 МБ | 1.00x | — | ~2.7 с | 0.4% |
+| **Tier 1: v2 ruBERT-tiny2 (INT8)** | **28.1 МБ** | **3.98x** | **0.36 мс** | **2–4 мс** | 48.8% |
+| Tier 2: v2 MiniLM Bilingual (INT8) | 112.9 МБ | 3.98x | 1.91 мс | 4–8 мс | 52.6% |
+| **Tier 2: v2 MiniLM Multi-EU (INT8)** | **112.9 МБ** | **3.98x** | **2.19 мс** | **4–8 мс** | **53.0%** |
+| Tier 3: v2 XLM-RoBERTa-base (INT8) | 265.8 МБ | 3.99x | 3.73 мс | 8–15 мс | 49.4% |
 
 <br />
 
 <div align="center">
-  <img src="reports/diagrams/readme_pareto_android_dark.png" width="95%" alt="Android Pareto Frontier Accuracy vs Memory Dark Chart" />
+  <img src="reports/diagrams/readme_pareto_android_dark.png" width="100%" alt="Android Pareto Frontier Accuracy vs Memory Dark Chart" />
 </div>
 
 ---
